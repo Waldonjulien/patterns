@@ -24,11 +24,15 @@ describe("multiply", () => {
 
 describe("vote", () => {
   it("returns a string", () => {
-    expect(vote(1)).toBeTypeOf("string");
+    expect(typeof vote(1)).toBe("string");
+    expect(typeof vote("hi")).toBe("string");
+    expect(typeof vote(18)).toBe("string");
   });
+
   it("returns 'Age not valid.' if age is not a number", () => {
     expect(vote("1")).toBe("Age not valid.");
   });
+
   it("returns 'You must be 18 or older to vote.' if age is less than 18", () => {
     expect(vote(17)).toBe("You must be 18 or older to vote.");
   });

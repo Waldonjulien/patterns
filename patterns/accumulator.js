@@ -22,7 +22,9 @@ export function sumToN(n) {
  * @returns `1` if n is 0
  */
 export function factorial(n) {
-  // TODO
+  if (typeof n !== "number") return NaN;
+  if (n < 0) return undefined;
+  if (n === 0) return 1;
 }
 
 /**
@@ -32,7 +34,8 @@ export function factorial(n) {
  * @returns `[]` if n is 0 or negative
  */
 export function buildNArray(n) {
-  // TODO
+  if (typeof n !== "number") return null;
+  if (n <= 0) return [];
 }
 
 /**
@@ -40,7 +43,13 @@ export function buildNArray(n) {
  * @returns {string} the longest string in `strings`
  */
 export function getLongestString(strings) {
-  // TODO
+  let longest = "";
+  for (const string of strings) {
+    if (string.length > longest.length) {
+      longest = string;
+    }
+  }
+  return longest;
 }
 
 /**
@@ -48,9 +57,22 @@ export function getLongestString(strings) {
  * @returns {number} the number of students present
  */
 export function countPresent(attendance) {
-  // TODO
-}
+  let present = 0;
+  for (const isPresent of attendance) {
+    if (isPresent === true) {
+      present += 1;
+    }
 
+    for (const absent of attendance) {
+      if (absent === false) {
+        present -= 1;
+      }
+      return absent(false);
+    }
+
+    return present;
+  }
+}
 /**
  * In DNA strings, the symbols `A` and `T` are complements of each other,
  * and the symbols `C` and `G` are complements of each other.
@@ -62,5 +84,21 @@ export function countPresent(attendance) {
  * @returns `null` if `dna` is not a string
  */
 export function complementDNA(dna) {
-  // TODO
+  if (typeof dna !== "string") return null;
+  let complement = "";
+  for (const nucleobase of dna) {
+    if (nucleobase === "A") {
+      complement += "T";
+    } else if (nucleobase === "T") {
+      complement += "A";
+    } else if (nucleobase === "C") {
+      complement += "G";
+    } else if (nucleobase === "G") {
+      complement += "C";
+    } else {
+      return null;
+    }
+
+    return complement;
+  }
 }
